@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Magie (Mg)</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #f2f6fa;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(135deg, #4ca1af, #2c3e50);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .card {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+        margin-right: 10px;
+        font-size: 14px;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #1d6fa5;
+    }
+
+    ul { margin-top: 8px; }
+
+    pre {
+        background: #ecf0f1;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .property-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .property-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .property-table td:first-child {
+        font-weight: 600;
+        width: 40%;
+    }
+
+    /* =============== MÔ HÌNH ELECTRON QUAY =============== */
+
+    .atom-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .atom {
+        position: relative;
+        width: 320px;
+        height: 320px;
+    }
+
+    .nucleus {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        background: #34495e;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 20px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 12px rgba(0,0,0,0.4) inset;
+    }
+
+    .orbit {
+        position: absolute;
+        border: 2px solid #7f8c8d;
+        border-radius: 50%;
+        animation: rotate linear infinite;
+    }
+
+    .electron {
+        width: 15px;
+        height: 15px;
+        background: #3498db;
+        border-radius: 50%;
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* Tốc độ từng orbit */
+    .orbit.k { width: 120px; height: 120px; top: 100px; left: 100px; animation-duration: 3s; }
+    .orbit.l { width: 200px; height: 200px; top: 60px; left: 60px; animation-duration: 6s; }
+    .orbit.m { width: 280px; height: 280px; top: 20px; left: 20px; animation-duration: 9s; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nguyên tố Magie (Mg)</h1>
+</header>
+
+<div class="container">
+
+    <!-- PHÁT ÂM -->
+    <div class="card">
+        <h2><i class="fa-solid fa-volume-high"></i> Phát âm tên nguyên tố</h2>
+        <button onclick="speak('magnesium','en-GB')"><i class="fa-solid fa-headphones"></i> Anh (UK)</button>
+        <button onclick="speak('magnesium','en-US')"><i class="fa-solid fa-microphone"></i> Mỹ (US)</button>
+        <button onclick="speak('ma-giê','vi-VN')"><i class="fa-solid fa-language"></i> Tiếng Việt</button>
+    </div>
+
+<script>
+function speak(text, lang){
+    const s = new SpeechSynthesisUtterance(text);
+    s.lang = lang;
+    speechSynthesis.speak(s);
+}
+</script>
+
+    <!-- MÔ HÌNH NGUYÊN TỬ -->
+    <div class="card">
+        <h2><i class="fa-solid fa-atom"></i> Mô hình nguyên tử Mg (Electron quay động)</h2>
+
+        <div class="atom-container">
+            <div class="atom">
+                <div class="nucleus">Mg<br>Z=12</div>
+
+                <!-- Orbit K: 2e -->
+                <div class="orbit k">
+                    <div class="electron"></div>
+                    <div class="electron" style="transform: rotate(180deg) translateX(60px);"></div>
+                </div>
+
+                <!-- Orbit L: 8e -->
+                <div class="orbit l">
+                    <div class="electron"></div>
+                    <div class="electron" style="transform: rotate(45deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(90deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(135deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(180deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(225deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(270deg) translateX(100px);"></div>
+                    <div class="electron" style="transform: rotate(315deg) translateX(100px);"></div>
+                </div>
+
+                <!-- Orbit M: 2e -->
+                <div class="orbit m">
+                    <div class="electron"></div>
+                    <div class="electron" style="transform: rotate(180deg) translateX(140px);"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- THÔNG TIN CƠ BẢN -->
+    <div class="card">
+        <h2><i class="fa-solid fa-book"></i> Thông tin cơ bản</h2>
+        <table class="property-table">
+            <tr><td>Ký hiệu hoá học</td><td>Mg</td></tr>
+            <tr><td>Tên tiếng Việt</td><td>Magie</td></tr>
+            <tr><td>Tên tiếng Anh</td><td>Magnesium</td></tr>
+            <tr><td>Phiên âm</td><td>/mæɡˈniːziəm/</td></tr>
+            <tr><td>Số hiệu nguyên tử</td><td>12</td></tr>
+            <tr><td>Nguyên tử khối</td><td>24.305</td></tr>
+            <tr><td>Độ âm điện</td><td>1.31</td></tr>
+            <tr><td>Nhóm</td><td>IIA (Nhóm A)</td></tr>
+            <tr><td>Chu kì</td><td>3</td></tr>
+            <tr><td>Cấu hình electron</td><td>1s² 2s² 2p⁶ 3s²</td></tr>
+            <tr><td>Số oxi hoá</td><td>+2</td></tr>
+        </table>
+    </div>
+
+    <!-- TÍNH CHẤT VẬT LÍ -->
+    <div class="card">
+        <h2><i class="fa-solid fa-flask"></i> Tính chất vật lí (chi tiết)</h2>
+        <ul>
+            <li>Kim loại màu trắng bạc, nhẹ.</li>
+            <li>Khối lượng riêng: <strong>1,738 g/cm³</strong>.</li>
+            <li>Nhiệt độ nóng chảy: <strong>650°C</strong>.</li>
+            <li>Nhiệt độ sôi: <strong>1091°C</strong>.</li>
+            <li>Dẫn điện và dẫn nhiệt tốt.</li>
+            <li>Cháy tạo ánh sáng trắng mạnh.</li>
+            <li>Tạo lớp MgO bảo vệ khỏi ăn mòn.</li>
+        </ul>
+    </div>
+
+    <!-- TÍNH CHẤT HOÁ HỌC -->
+    <div class="card">
+        <h2><i class="fa-solid fa-fire-flame-simple"></i> Tính chất hoá học (chi tiết)</h2>
+        <ul>
+            <li>Dễ nhường 2 electron → tạo ion Mg²⁺.</li>
+            <li>Phản ứng mạnh với axit.</li>
+            <li>Phản ứng với nước nóng và hơi nước.</li>
+            <li>Phản ứng với phi kim như O₂, N₂, Cl₂.</li>
+            <li>Có tính khử mạnh → khử được oxit kim loại.</li>
+        </ul>
+    </div>
+
+    <!-- ỨNG DỤNG -->
+    <div class="card">
+        <h2><i class="fa-solid fa-hammer"></i> Ứng dụng của Magie</h2>
+        <ul>
+            <li>Hợp kim nhẹ dùng trong máy bay, ô tô, xe đạp.</li>
+            <li>Làm pháo sáng, pháo hoa.</li>
+            <li>Dùng làm chất khử trong luyện kim.</li>
+            <li>Y học: MgO, Mg(OH)₂, MgSO₄.</li>
+            <li>Pin Mg, vật liệu chịu lửa từ MgO.</li>
+            <li>Phân bón MgSO₄ (cung cấp Mg cho cây).</li>
+        </ul>
+    </div>
+
+    <!-- PHƯƠNG TRÌNH -->
+    <div class="card">
+        <h2><i class="fa-solid fa-square-root-variable"></i> Một số phương trình phản ứng</h2>
+
+        <h3>1. Với oxi</h3>
+        <pre>2Mg + O₂ → 2MgO</pre>
+
+        <h3>2. Với nước</h3>
+        <pre>Mg + 2H₂O (nóng) → Mg(OH)₂ + H₂↑</pre>
+        <pre>Mg + H₂O (hơi) → MgO + H₂↑</pre>
+
+        <h3>3. Với axit</h3>
+        <pre>Mg + 2HCl → MgCl₂ + H₂↑</pre>
+        <pre>Mg + H₂SO₄ (loãng) → MgSO₄ + H₂↑</pre>
+
+        <h3>4. Với phi kim</h3>
+        <pre>3Mg + N₂ → Mg₃N₂</pre>
+        <pre>Mg + Cl₂ → MgCl₂</pre>
+
+        <h3>5. Với dung dịch muối</h3>
+        <pre>Mg + CuSO₄ → MgSO₄ + Cu</pre>
+        <pre>Mg + FeSO₄ → MgSO₄ + Fe</pre>
+
+        <h3>6. Khử oxit kim loại</h3>
+        <pre>2Mg + Fe₂O₃ → 2Fe + 2MgO</pre>
+        <pre>Mg + CuO → Cu + MgO</pre>
+    </div>
+
+</div>
+
+</body>
+</html>
